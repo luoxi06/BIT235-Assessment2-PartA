@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net" modified="2026-12-10T22:52:00.000Z" agent="drawio" version="24.7.5">
+  <diagram name="Application structure" id="structure">
+    <mxGraphModel dx="900" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="700" math="0" shadow="0" background="#1C1C1C">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="frame" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#60646A;strokeWidth=2;dashed=0" vertex="1" parent="1">
+          <mxGeometry x="24" y="24" width="950" height="650" as="geometry" />
+        </mxCell>
+
+        <mxCell id="src-label" value="src/main/java/com/mpoly/wiki" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#BEC4CA;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="44" y="34" width="320" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="controller" value="&lt;b&gt;controller&lt;/b&gt;&lt;br&gt;&lt;br&gt;LoginController.java&lt;br&gt;WelcomeController.java" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#1F3448;strokeColor=#5686B0;fontColor=#F5F6F8;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="44" y="70" width="300" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="service" value="&lt;b&gt;service&lt;/b&gt;&lt;br&gt;&lt;br&gt;AdminService.java&lt;br&gt;impl/AdminServiceImpl.java" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#26402A;strokeColor=#7AA86E;fontColor=#F5F6F8;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="370" y="70" width="300" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="repository" value="&lt;b&gt;repository&lt;/b&gt;&lt;br&gt;&lt;br&gt;AdminRepository.java&lt;br&gt;InMemoryAdminRepository.java" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#3A2A12;strokeColor=#96783C;fontColor=#F5F6F8;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="696" y="70" width="300" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="model" value="&lt;b&gt;model&lt;/b&gt;&lt;br&gt;&lt;br&gt;Admin.java&lt;br&gt;LoginForm.java" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#2C2238;strokeColor=#8A6AB0;fontColor=#F5F6F8;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="44" y="222" width="300" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="exception" value="&lt;b&gt;exception / util&lt;/b&gt;&lt;br&gt;&lt;br&gt;InvalidCredentialsException.java&lt;br&gt;SessionKeys.java" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#2C2C2E;strokeColor=#787C82;fontColor=#F5F6F8;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="370" y="222" width="300" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="app" value="&lt;b&gt;Application&lt;/b&gt;&lt;br&gt;&lt;br&gt;WikiAdminLoginApplication.java" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#1E303E;strokeColor=#5686B0;fontColor=#F5F6F8;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="696" y="222" width="300" height="96" as="geometry" />
+        </mxCell>
+
+        <mxCell id="res-label" value="src/main/resources" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#BEC4CA;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="44" y="376" width="280" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="templates" value="&lt;b&gt;templates (Thymeleaf views)&lt;/b&gt;&lt;br&gt;&lt;br&gt;login.html&lt;br&gt;welcome.html&lt;br&gt;error.html" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#1F3448;strokeColor=#5686B0;fontColor=#F5F6F8;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="44" y="400" width="470" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="static" value="&lt;b&gt;static and configuration&lt;/b&gt;&lt;br&gt;&lt;br&gt;static/css/wiki-login.css&lt;br&gt;application.properties" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fillColor=#2C2C2E;strokeColor=#787C82;fontColor=#F5F6F8;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="540" y="400" width="456" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="test" value="src/test/java/com/mpoly/wiki/service/impl/AdminServiceImplTest.java" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#C8CED4;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="44" y="576" width="520" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
