@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    BIT235 Object Oriented Programming - Assessment 2, Part A (Wiki Administrator Login)
+    Student Name : Huang Chenhang
+    Student ID   : s1580550
+    File         : pom.xml
+    Purpose      : Maven build file. It tells Maven which version of Java we compile with and
+                   which Spring Boot "starters" (pre-packaged groups of libraries) the application
+                   needs. spring-boot-starter-webmvc gives us Spring MVC + the embedded Tomcat
+                   server, and spring-boot-starter-thymeleaf gives us the server-side template
+                   engine that renders the View part of the MVC pattern.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Inheriting from the Spring Boot parent gives us sensible default plugin/dependency versions. -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.9</version>
+        <relativePath/> <!-- Look the parent up in the Maven repository, not in a nearby folder. -->
+    </parent>
+
+    <!-- Our application's own identity: groupId + artifactId + version = the Maven coordinates. -->
+    <groupId>com.mpoly</groupId>
+    <artifactId>wiki-admin-login</artifactId>
+    <version>1.0.0</version>
+    <name>BIT235 Assessment 2 Part A - Wiki Administrator Login</name>
+    <description>Login screen for the BIT235 Wiki administrator, built with Spring Boot and MVC.</description>
+
+    <properties>
+        <!-- Compile for Java 17, the minimum supported by Spring Boot: the project then builds on
+             any JDK from 17 upwards, including the 21 installed on the development machine. -->
+        <java.version>17</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- Spring MVC, the DispatcherServlet, Jackson and the embedded Tomcat web server. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+
+        <!-- Thymeleaf: renders the HTML "View" templates in src/main/resources/templates. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-thymeleaf</artifactId>
+        </dependency>
+
+        <!-- Test-scope only: JUnit, AssertJ and MockMvc for the unit/integration tests. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Lets us run the app with "mvn spring-boot:run" and package a runnable JAR. -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

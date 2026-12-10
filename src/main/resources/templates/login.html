@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!--
+    BIT235 Object Oriented Programming - Assessment 2, Part A (Wiki Administrator Login)
+    Student Name : Huang Chenhang
+    Student ID   : s1580550
+    File         : login.html
+    Purpose      : View (the "V" in MVC) for the administrator login screen. It draws the Username
+                   and Password fields and the Login button, and displays the error message that
+                   LoginController puts into the model when a login attempt is rejected.
+                   xmlns:th and the th: attributes are Thymeleaf's template syntax; the browser
+                   ignores them, Spring fills them in on the server before sending the HTML.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The page title shown on the browser tab. -->
+    <title>Wiki Administrator Login | BIT235</title>
+    <!-- th:href="@{...}" makes Spring add the application's context path, so the link still works
+         if the app is ever deployed under a sub-path. -->
+    <link rel="stylesheet" th:href="@{/css/wiki-login.css}">
+</head>
+<body>
+
+<main class="page-wrapper">
+
+    <!-- Heading above the login box; keeps the page readable and tells the user where they are. -->
+    <h1 class="page-heading">Wiki Administrator Login</h1>
+
+    <!-- The bordered box that matches the screen in the assessment description. -->
+    <section class="login-card">
+
+        <!--
+            method="post" sends the credentials in the request body instead of the URL, so the
+            password never appears in the browser history or a server access log.
+            th:action="@{/login}" is handled by LoginController.processLogin().
+            th:object="${loginForm}" binds the form to the LoginForm model attribute, which lets
+            th:field write both the name="" and the value="" attributes for us.
+        -->
+        <form th:action="@{/login}" th:object="${loginForm}" method="post" autocomplete="off">
+
+            <!-- Username field ------------------------------------------------------------>
+            <div class="form-group">
+                <!-- for="username" links the label to the input (click the label to focus it). -->
+                <label for="username">Username</label>
+                <!-- th:field="*{username}" reads LoginForm.getUsername() and writes the submitted
+                     value back into the box when the page is shown again after an error. -->
+                <input type="text"
+                       id="username"
+                       th:field="*{username}"
+                       placeholder="Enter your username"
+                       required
+                       autofocus>
+            </div>
+
+            <!-- Password field ------------------------------------------------------------>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <!-- type="password" masks the characters as they are typed. -->
+                <input type="password"
+                       id="password"
+                       th:field="*{password}"
+                       placeholder="Enter your password"
+                       required>
+            </div>
+
+            <!--
+                Error feedback. th:if removes the whole paragraph when errorMessage is null, so a
+                clean login page has no empty red box. th:text inserts the message safely (any HTML
+                characters in it are escaped, which prevents cross-site scripting).
+            -->
+            <p class="error-message" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+            <!-- Neutral feedback, for example "You have been logged out successfully." -->
+            <p class="info-message" th:if="${infoMessage}" th:text="${infoMessage}"></p>
+
+            <!-- The only control on the page; submits the form to POST /login. -->
+            <button type="submit" class="btn-login">Login</button>
+        </form>
+    </section>
+
+    <!-- Small credit line so the author of the screen is visible in screenshots. -->
+    <footer class="page-footer">
+        BIT235 Object Oriented Programming &middot; Assessment 2 Part A &middot; Huang Chenhang (s1580550)
+    </footer>
+</main>
+
+</body>
+</html>

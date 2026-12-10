@@ -1,0 +1,205 @@
+/*
+    BIT235 Object Oriented Programming - Assessment 2, Part A (Wiki Administrator Login)
+    Student Name : Huang Chenhang
+    Student ID   : s1580550
+    File         : wiki-login.css
+    Purpose      : Presentation layer for the login and error pages. Keeping the styles in one
+                   static file (instead of inline style="..." attributes) separates appearance from
+                   content, which is the usual way to keep a View readable.
+*/
+
+/* ---------- Page shell ---------------------------------------------------------------- */
+
+/* Removes the browser's default page margin and paints a soft grey background. */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;                 /* Flexbox centres the card horizontally and vertically. */
+    align-items: center;
+    justify-content: center;
+    background-color: #eef1f5;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    color: #1a1a1a;
+}
+
+/* Column layout: heading, card, credits - stacked and centred. */
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px;
+}
+
+/* Title above the login box. */
+.page-heading {
+    margin: 0 0 18px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    color: #333;
+}
+
+/* ---------- The login box ------------------------------------------------------------- */
+
+/* The bordered panel that matches the login screen in the assessment brief. */
+.login-card {
+    width: 340px;
+    padding: 26px 26px 30px;
+    background-color: #ffffff;
+    border: 2px solid #1c1c1c;      /* Solid black outline, as shown in the brief. */
+    border-radius: 2px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* Spacing between the Username group and the Password group. */
+.form-group {
+    margin-bottom: 22px;
+}
+
+/* Field captions: "Username" and "Password". */
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Grey input boxes, matching the mock-up. */
+.form-group input {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 15px;
+    color: #1a1a1a;
+    background-color: #d9d9d9;      /* Light grey fill, as in the assessment screenshot. */
+    border: 1px solid #9a9a9a;
+    border-radius: 2px;
+    box-sizing: border-box;         /* Includes padding and border inside the 100% width. */
+}
+
+/* Highlights the field the user is currently typing in. */
+.form-group input:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: #3f7cae;
+    box-shadow: 0 0 0 2px rgba(63, 124, 174, 0.25);
+}
+
+/* Placeholder text inside the empty fields. */
+.form-group input::placeholder {
+    color: #7f7f7f;
+}
+
+/* ---------- Login button -------------------------------------------------------------- */
+
+/* Blue button in the centre of the box, as required by the design. */
+.btn-login {
+    display: block;
+    margin: 6px auto 0;
+    padding: 8px 34px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    background-image: linear-gradient(#5b9bd5, #3f7cae);
+    border: 1px solid #2f6291;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+/* Slightly darker on hover so the button feels clickable. */
+.btn-login:hover {
+    background-image: linear-gradient(#4f8ec8, #356c99);
+}
+
+/* ---------- Feedback messages --------------------------------------------------------- */
+
+/* Red box shown when the credentials were rejected. */
+.error-message {
+    margin: 0 0 12px;
+    padding: 9px 11px;
+    font-size: 13.5px;
+    color: #9c1c1c;
+    background-color: #fdeaea;
+    border: 1px solid #f0b8b8;
+    border-radius: 3px;
+}
+
+/* Blue box used for neutral messages such as the logout confirmation. */
+.info-message {
+    margin: 0 0 12px;
+    padding: 9px 11px;
+    font-size: 13.5px;
+    color: #1c4a75;
+    background-color: #e8f2fb;
+    border: 1px solid #b6d5ef;
+    border-radius: 3px;
+}
+
+/* ---------- Welcome / error page helpers --------------------------------------------- */
+
+/* Wider variant of the panel used by the welcome and error pages. */
+.content-card {
+    width: 460px;
+    max-width: 90vw;
+    padding: 30px 30px 34px;
+    background-color: #ffffff;
+    border: 2px solid #1c1c1c;
+    border-radius: 2px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.content-card h1 {
+    margin: 0 0 10px;
+    font-size: 22px;
+}
+
+.content-card p {
+    margin: 0 0 12px;
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+/* Definition list used to show the details of an error. */
+.detail-list {
+    margin: 18px 0;
+    font-size: 14px;
+}
+
+.detail-list dt {
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.detail-list dd {
+    margin: 2px 0 0;
+    color: #444;
+    word-break: break-word;
+}
+
+/* Secondary button, e.g. "Back to login". */
+.btn-secondary {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 8px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+    background-image: linear-gradient(#5b9bd5, #3f7cae);
+    border: 1px solid #2f6291;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background-image: linear-gradient(#4f8ec8, #356c99);
+}
+
+/* ---------- Footer -------------------------------------------------------------------- */
+
+/* Muted credit line under the page. */
+.page-footer {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #808a94;
+    text-align: center;
+}

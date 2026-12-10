@@ -1,0 +1,29 @@
+// BIT235 Object Oriented Programming - Assessment 2, Part A
+// Student Name : Huang Chenhang
+// Student ID   : s1580550
+// File         : .gitignore
+// Purpose      : Keeps build output, compiled classes and IDE settings out of the repository.
+//                The submitted archive lives in code/, so it is NOT ignored.
+
+# Maven build output
+target/
+
+# Compiled class files
+*.class
+
+# IDE project files (machine specific)
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+
+# Operating system clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Log files
+*.log

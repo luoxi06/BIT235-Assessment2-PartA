@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+    BIT235 Object Oriented Programming - Assessment 2, Part A (Wiki Administrator Login)
+    Student Name : Huang Chenhang
+    Student ID   : s1580550
+    File         : welcome.html
+    Purpose      : View shown only after a successful login. It receives the authenticated Admin
+                   object from WelcomeController through the model and greets that administrator.
+-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome to the Wiki | BIT235</title>
+    <link rel="stylesheet" th:href="@{/css/wiki-login.css}">
+</head>
+<body>
+
+<main class="page-wrapper">
+
+    <!-- Success panel: this content proves the credentials were accepted. -->
+    <section class="content-card">
+
+        <!--
+            th:text="${admin.displayName}" calls Admin.getDisplayName() and escapes the value.
+            The ${admin} model attribute is added by WelcomeController.showWelcomePage().
+        -->
+        <h1 th:text="|Welcome, ${admin.displayName}!|">Welcome, Administrator!</h1>
+
+        <p>You have logged in successfully as a Wiki administrator.</p>
+
+        <!-- Shows which account was used, so the marker can see the username that was accepted. -->
+        <dl class="detail-list">
+            <dt>Signed in as</dt>
+            <dd th:text="${admin.username}">huangchenhang</dd>
+
+            <dt>Application</dt>
+            <dd>BIT235 Wiki &ndash; Assessment 2, Part A</dd>
+        </dl>
+
+        <p>
+            In Part B this page will become the Wiki dashboard, where categories and articles can be
+            created, edited and deleted.
+        </p>
+
+        <!--
+            Logging out changes server state, so it is sent as a POST request rather than a plain
+            link. The form has no visible input fields, only the submit button.
+        -->
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="btn-login">Log out</button>
+        </form>
+    </section>
+
+    <footer class="page-footer">
+        BIT235 Object Oriented Programming &middot; Assessment 2 Part A &middot; Huang Chenhang (s1580550)
+    </footer>
+</main>
+
+</body>
+</html>
