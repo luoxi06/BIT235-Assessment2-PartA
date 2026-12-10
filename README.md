@@ -107,5 +107,5 @@ trimmed username, protected welcome page, logout, 404 page).
 ## Submission
 
 * Moodle: “Assessment 2 — Part #1” assignment box (project zip).
-* GitHub repository: `https://github.com/your-username/BIT235-Assessment2-PartA`
-  (replace with the final repository URL before submitting).
+* GitHub repository: `https://github.com/luoxi06/BIT235-Assessment2-PartA`
+  
