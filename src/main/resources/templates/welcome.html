@@ -22,15 +22,7 @@
         <dl class="detail-list">
             <dt>Signed in as</dt>
             <dd th:text="${admin.username}">huangchenhang</dd>
-
-            <dt>Application</dt>
-            <dd>BIT235 Wiki &ndash; Assessment 2, Part A</dd>
         </dl>
-
-        <p>
-            In Part B this page becomes the dashboard where categories and articles
-            can be created and edited.
-        </p>
 
         <!-- Logout is a POST because it changes state; a plain link could fire by accident. -->
         <form th:action="@{/logout}" method="post">
