@@ -1,12 +1,6 @@
-/*
- * Huang Chenhang - s1580550
- * BIT235 Assessment 2, Part A
- *
- * Controller for the login page. It shows the form, takes the submitted
- * username and password, asks the service to check them, and then decides
- * whether to send the user to the welcome page or show the form again with an
- * error.
- */
+// Name: Huang Chenhang
+// Student ID: s1580550
+
 package com.mpoly.wiki.controller;
 
 import com.mpoly.wiki.exception.InvalidCredentialsException;

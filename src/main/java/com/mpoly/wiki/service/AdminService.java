@@ -1,10 +1,6 @@
-/*
- * Huang Chenhang - s1580550
- * BIT235 Assessment 2, Part A
- *
- * Service interface. The controller asks this layer whether a username and
- * password are acceptable; the controller never checks them itself.
- */
+// Name: Huang Chenhang
+// Student ID: s1580550
+
 package com.mpoly.wiki.service;
 
 import com.mpoly.wiki.exception.InvalidCredentialsException;

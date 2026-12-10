@@ -1,10 +1,6 @@
-/*
- * Huang Chenhang - s1580550
- * BIT235 Assessment 2, Part A
- *
- * In-memory version of AdminRepository. Part A does not use a database, so the
- * one acceptable account is hard coded here and kept in a HashMap.
- */
+// Name: Huang Chenhang
+// Student ID: s1580550
+
 package com.mpoly.wiki.repository;
 
 import com.mpoly.wiki.model.Admin;

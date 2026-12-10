@@ -1,10 +1,6 @@
-/*
- * Huang Chenhang - s1580550
- * BIT235 Assessment 2, Part A
- *
- * Names of the values kept in the HTTP session. Using constants instead of the
- * plain strings means a typo becomes a compile error instead of a silent bug.
- */
+// Name: Huang Chenhang
+// Student ID: s1580550
+
 package com.mpoly.wiki.util;
 
 /**

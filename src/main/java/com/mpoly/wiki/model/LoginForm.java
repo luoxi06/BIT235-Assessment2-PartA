@@ -1,11 +1,6 @@
-/*
- * Huang Chenhang - s1580550
- * BIT235 Assessment 2, Part A
- *
- * Small object that holds what the login form sends back: a username and a
- * password. Spring fills it in from the request, and the page reads it again
- * when the form has to be shown a second time after a failed attempt.
- */
+// Name: Huang Chenhang
+// Student ID: s1580550
+
 package com.mpoly.wiki.model;
 
 /**

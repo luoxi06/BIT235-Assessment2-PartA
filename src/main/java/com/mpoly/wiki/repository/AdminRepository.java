@@ -1,10 +1,6 @@
-/*
- * Huang Chenhang - s1580550
- * BIT235 Assessment 2, Part A
- *
- * Repository interface. Only this layer knows where admin accounts are kept,
- * so the service can ask for an account without caring about the storage.
- */
+// Name: Huang Chenhang
+// Student ID: s1580550
+
 package com.mpoly.wiki.repository;
 
 import com.mpoly.wiki.model.Admin;

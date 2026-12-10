@@ -1,11 +1,6 @@
-/*
- * Huang Chenhang - s1580550
- * BIT235 Assessment 2, Part A
- *
- * Starting point of the app. main() boots Spring Boot, which starts the
- * embedded Tomcat server on port 8080 and creates the controllers,
- * service and repository objects in this package.
- */
+// Name: Huang Chenhang
+// Student ID: s1580550
+
 package com.mpoly.wiki;
 
 import org.springframework.boot.SpringApplication;

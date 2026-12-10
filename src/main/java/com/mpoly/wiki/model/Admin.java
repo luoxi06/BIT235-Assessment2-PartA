@@ -1,10 +1,6 @@
-/*
- * Huang Chenhang - s1580550
- * BIT235 Assessment 2, Part A
- *
- * Model class for one administrator account. It only holds the username,
- * the password and the name to show after a successful login.
- */
+// Name: Huang Chenhang
+// Student ID: s1580550
+
 package com.mpoly.wiki.model;
 
 import java.util.Objects;

@@ -1,11 +1,6 @@
-/*
- * Huang Chenhang - s1580550
- * BIT235 Assessment 2, Part A
- *
- * Thrown when a login attempt cannot be accepted. The message it carries is
- * shown to the user, so it must not say whether the username or the password
- * was the wrong part.
- */
+// Name: Huang Chenhang
+// Student ID: s1580550
+
 package com.mpoly.wiki.exception;
 
 /**

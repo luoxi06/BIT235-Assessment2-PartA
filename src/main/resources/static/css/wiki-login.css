@@ -1,11 +1,5 @@
-/*
-    Huang Chenhang - s1580550
-    BIT235 Assessment 2, Part A
-
-    Styles for the login, welcome and error pages. Kept in one file so the
-    pages only hold the HTML.
-*/
-
+/* Name: Huang Chenhang */
+/* Student ID: s1580550 */
 /* Grey background, and flexbox to centre the card on the page. */
 body {
     margin: 0;

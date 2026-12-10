@@ -1,11 +1,6 @@
-/*
- * Huang Chenhang - s1580550
- * BIT235 Assessment 2, Part A
- *
- * Controller for the page shown after logging in, and for logging out. Part A
- * has no Spring Security, so this class checks the session itself to make sure
- * only a logged-in admin can open the welcome page.
- */
+// Name: Huang Chenhang
+// Student ID: s1580550
+
 package com.mpoly.wiki.controller;
 
 import com.mpoly.wiki.model.Admin;

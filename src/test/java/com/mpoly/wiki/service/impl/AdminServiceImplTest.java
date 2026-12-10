@@ -1,10 +1,6 @@
-/*
- * Huang Chenhang - s1580550
- * BIT235 Assessment 2, Part A
- *
- * Unit tests for the login rules. The repository is replaced with a small fake,
- * which works because the service only depends on the AdminRepository interface.
- */
+// Name: Huang Chenhang
+// Student ID: s1580550
+
 package com.mpoly.wiki.service.impl;
 
 import com.mpoly.wiki.exception.InvalidCredentialsException;

@@ -1,11 +1,6 @@
-/*
- * Huang Chenhang - s1580550
- * BIT235 Assessment 2, Part A
- *
- * The login rules: both boxes have to be filled in, the username has to exist
- * and the password has to match. Kept in the service layer so the controller
- * only deals with HTTP.
- */
+// Name: Huang Chenhang
+// Student ID: s1580550
+
 package com.mpoly.wiki.service.impl;
 
 import com.mpoly.wiki.exception.InvalidCredentialsException;
