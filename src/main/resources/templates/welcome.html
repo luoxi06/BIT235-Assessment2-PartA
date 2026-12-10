@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <!--
-    BIT235 Object Oriented Programming - Assessment 2, Part A (Wiki Administrator Login)
-    Student Name : Huang Chenhang
-    Student ID   : s1580550
-    File         : welcome.html
-    Purpose      : View shown only after a successful login. It receives the authenticated Admin
-                   object from WelcomeController through the model and greets that administrator.
+    Huang Chenhang - s1580550
+    BIT235 Assessment 2, Part A
+
+    Welcome page. Only reachable after a successful login: WelcomeController
+    sends guests back to /login and puts the Admin object in the model.
 -->
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -18,18 +17,13 @@
 
 <main class="page-wrapper">
 
-    <!-- Success panel: this content proves the credentials were accepted. -->
     <section class="content-card">
 
-        <!--
-            th:text="${admin.displayName}" calls Admin.getDisplayName() and escapes the value.
-            The ${admin} model attribute is added by WelcomeController.showWelcomePage().
-        -->
+        <!-- ${admin.displayName} calls getDisplayName() on the Admin in the model. -->
         <h1 th:text="|Welcome, ${admin.displayName}!|">Welcome, Administrator!</h1>
 
         <p>You have logged in successfully as a Wiki administrator.</p>
 
-        <!-- Shows which account was used, so the marker can see the username that was accepted. -->
         <dl class="detail-list">
             <dt>Signed in as</dt>
             <dd th:text="${admin.username}">huangchenhang</dd>
@@ -39,14 +33,11 @@
         </dl>
 
         <p>
-            In Part B this page will become the Wiki dashboard, where categories and articles can be
-            created, edited and deleted.
+            In Part B this page becomes the dashboard where categories and articles
+            can be created and edited.
         </p>
 
-        <!--
-            Logging out changes server state, so it is sent as a POST request rather than a plain
-            link. The form has no visible input fields, only the submit button.
-        -->
+        <!-- Logout is a POST because it changes state; a plain link could fire by accident. -->
         <form th:action="@{/logout}" method="post">
             <button type="submit" class="btn-login">Log out</button>
         </form>

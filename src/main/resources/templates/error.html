@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <!--
-    BIT235 Object Oriented Programming - Assessment 2, Part A (Wiki Administrator Login)
-    Student Name : Huang Chenhang
-    Student ID   : s1580550
-    File         : error.html
-    Purpose      : Generic error page. Spring Boot automatically renders a template named
-                   "error" whenever a request fails (unknown URL, server error, method not allowed,
-                   ...), so this page guarantees the user always sees a friendly message instead of
-                   Tomcat's raw error output.
+    Huang Chenhang - s1580550
+    BIT235 Assessment 2, Part A
+
+    Error page. Spring Boot renders a template called "error" for any failed
+    request (unknown URL, server error, ...), so the user gets a normal page
+    instead of Tomcat's own output.
 -->
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -22,32 +20,24 @@
 
     <section class="content-card">
 
-        <!-- HTTP status code, for example 404 (not found) or 500 (server error). -->
+        <!-- status is the HTTP code, error is its short name (404 / Not Found). -->
         <h1 th:text="|Error ${status} - ${error}|">Error 404 - Not Found</h1>
 
-        <!--
-            The message is only shown when Spring has one; the default message for a 404 is blank,
-            in which case the whole paragraph is omitted by th:if.
-        -->
+        <!-- A 404 has no message, so the paragraph is hidden in that case. -->
         <p th:if="${message != null and !message.isEmpty()}" th:text="${message}">
             The page you requested could not be found.
         </p>
 
         <dl class="detail-list">
-            <!-- The URL that caused the problem, useful when demonstrating the error handling. -->
             <dt>Requested path</dt>
             <dd th:text="${path}">/unknown-page</dd>
 
-            <!-- When the error happened. -->
             <dt>Time</dt>
             <dd th:text="${timestamp}">2026-01-01T00:00:00</dd>
         </dl>
 
-        <p>
-            Nothing was lost &ndash; use the button below to return to the login screen and try again.
-        </p>
+        <p>Nothing was lost. Use the button below to get back to the login screen.</p>
 
-        <!-- Safe way back into the application. -->
         <a class="btn-secondary" th:href="@{/login}">Back to login</a>
     </section>
 

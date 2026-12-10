@@ -1,10 +1,9 @@
 /*
- * BIT235 Object Oriented Programming - Assessment 2, Part A (Wiki Administrator Login)
- * Student Name : Huang Chenhang
- * Student ID   : s1580550
- * File         : AdminRepository.java
- * Purpose      : Repository interface - the ONLY part of the application that knows where
- *                administrator accounts are stored.
+ * Huang Chenhang - s1580550
+ * BIT235 Assessment 2, Part A
+ *
+ * Repository interface. Only this layer knows where admin accounts are kept,
+ * so the service can ask for an account without caring about the storage.
  */
 package com.mpoly.wiki.repository;
 
@@ -13,23 +12,15 @@ import com.mpoly.wiki.model.Admin;
 import java.util.Optional;
 
 /**
- * Data-access contract for administrator accounts.
- *
- * <p>The rest of the application depends on this interface rather than on a concrete storage
- * technique. Part A stores the accounts in memory (hard coded, as the assessment requires). For
- * Part B the same interface can be implemented by a JPA/Spring Data repository that talks to the
- * Markdown/database storage, and no controller or service code has to change. This is the
- * "program to an interface" idea and it is the main reason the MVC layers stay loosely coupled.</p>
+ * Data access for administrator accounts.
  */
 public interface AdminRepository {
 
     /**
-     * Looks up a single administrator by login name.
+     * Looks up one account by login name.
      *
-     * @param username the login name to search for (already normalised by the service layer)
-     * @return an {@link Optional} containing the matching account, or an empty {@code Optional}
-     *         when no account has that username. Returning {@code Optional} instead of {@code null}
-     *         forces the caller to think about the "not found" case.
+     * @param username the lower case login name to look for
+     * @return the account, or an empty Optional when there is no such username
      */
     Optional<Admin> findByUsername(String username);
 }

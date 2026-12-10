@@ -1,11 +1,11 @@
 /*
- * BIT235 Object Oriented Programming - Assessment 2, Part A (Wiki Administrator Login)
- * Student Name : Huang Chenhang
- * Student ID   : s1580550
- * File         : LoginController.java
- * Purpose      : Controller (the "C" in MVC). Handles the HTTP requests for the login page,
- *                validates the submitted form by delegating to the service layer, and chooses which
- *                View is shown next.
+ * Huang Chenhang - s1580550
+ * BIT235 Assessment 2, Part A
+ *
+ * Controller for the login page. It shows the form, takes the submitted
+ * username and password, asks the service to check them, and then decides
+ * whether to send the user to the welcome page or show the form again with an
+ * error.
  */
 package com.mpoly.wiki.controller;
 
@@ -24,35 +24,26 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 /**
- * Serves the login screen and processes the credentials it submits.
- *
- * <p>Responsibilities are deliberately narrow: read the request, call the service, pick a view or
- * a redirect. All authentication rules live in {@link AdminService}, which keeps this class easy to
- * read and easy to explain.</p>
+ * Handles the login screen and the form it posts.
  */
 @Controller
 public class LoginController {
 
-    /** Name of the model attribute that backs the Thymeleaf form ({@code th:object}). */
-    private static final String LOGIN_FORM_ATTRIBUTE = "loginForm";
+    // Name used for the form object in the model, so the page can use th:object.
+    private static final String LOGIN_FORM = "loginForm";
 
-    /** Name of the model attribute holding the red error text shown above the Login button. */
-    private static final String ERROR_ATTRIBUTE = "errorMessage";
+    // Name of the model attribute that holds the red error text.
+    private static final String ERROR_MESSAGE = "errorMessage";
 
-    /** Name of the model attribute holding the neutral (blue) information text. */
-    private static final String INFO_ATTRIBUTE = "infoMessage";
+    // Name of the model attribute that holds the neutral message.
+    private static final String INFO_MESSAGE = "infoMessage";
 
-    /** Logical view name of the login page; Thymeleaf resolves it to templates/login.html. */
+    // Thymeleaf view name; resolved to templates/login.html.
     private static final String LOGIN_VIEW = "login";
 
-    /** The business service this controller depends on. */
     private final AdminService adminService;
 
-    /**
-     * Constructor injection of the service. Spring passes the {@code AdminServiceImpl} bean in.
-     *
-     * @param adminService the service that decides whether a login attempt is acceptable
-     */
+    // Spring passes in the service bean, so no new AdminServiceImpl() here.
     public LoginController(AdminService adminService) {
         this.adminService = adminService;
     }
@@ -60,83 +51,70 @@ public class LoginController {
     /**
      * Shows the empty login form.
      *
-     * <p>Mapped to both {@code "/"} and {@code "/login"} so that opening
-     * {@code http://localhost:8080} takes the marker straight to the login screen.</p>
-     *
-     * @param logout   true when the user has just clicked "Log out"; shows a confirmation message
-     * @param session  the current HTTP session (needed so we can clear any stale login state)
-     * @param model    the model that is handed to the View
-     * @return the logical name of the login view
+     * @param logout      present in the URL after the user logged out
+     * @param session     used to clear any old login state
+     * @param model       values handed to the page
+     * @return the login view
      */
     @GetMapping({"/", "/login"})
     public String showLoginPage(@RequestParam(name = "logout", required = false) String logout,
                                 HttpSession session,
                                 Model model) {
 
-        // If the user previously logged in and is now back on this page, forget the old login so
-        // the session never keeps an administrator signed in by accident.
+        // Visiting the login page means nobody should still be signed in.
         session.removeAttribute(SessionKeys.LOGGED_IN_ADMIN);
 
-        // Always provide an empty form object: th:object="${loginForm}" needs one to exist.
-        model.addAttribute(LOGIN_FORM_ATTRIBUTE, new LoginForm());
+        // The page needs an object to bind to, even when nothing was typed yet.
+        model.addAttribute(LOGIN_FORM, new LoginForm());
 
-        // "logout" is only present in the URL when the user pressed the Log out button.
+        // Only shown when the URL has ?logout in it.
         if (logout != null) {
-            model.addAttribute(INFO_ATTRIBUTE, "You have been logged out successfully.");
+            model.addAttribute(INFO_MESSAGE, "You have been logged out successfully.");
         }
 
-        // Render templates/login.html.
         return LOGIN_VIEW;
     }
 
     /**
-     * Handles the form submission from the login screen.
+     * Checks the submitted credentials.
      *
-     * <p>{@code @ModelAttribute} asks Spring MVC to create a {@link LoginForm} and copy the
-     * submitted request parameters ({@code username}, {@code password}) into it using the setters -
-     * this is the form-handling part of the MVC data flow.</p>
-     *
-     * <p>On success the method follows the <em>Post/Redirect/Get</em> pattern: it stores the admin
-     * in the session and answers with a redirect, so pressing F5 on the welcome page does not
-     * re-submit the password.</p>
-     *
-     * @param loginForm the bound form values
-     * @param request   the HTTP request, used to renew the session id after a successful login
-     * @param session   the HTTP session in which a successful login is remembered
-     * @param model     the model used when the page has to be re-rendered with an error
-     * @return a redirect to the welcome page, or the login view again when the attempt failed
+     * @param loginForm the username and password from the form
+     * @param request   used to give the user a new session id after logging in
+     * @param session   stores the account that is now signed in
+     * @param model     values handed back to the page when the attempt fails
+     * @return a redirect to the welcome page, or the login view again on failure
      */
     @PostMapping("/login")
-    public String processLogin(@ModelAttribute(LOGIN_FORM_ATTRIBUTE) LoginForm loginForm,
+    public String processLogin(@ModelAttribute(LOGIN_FORM) LoginForm loginForm,
                                HttpServletRequest request,
                                HttpSession session,
                                Model model) {
         try {
-            // Delegate the actual checking to the service layer - the controller never compares
-            // passwords itself.
+            // The service decides whether these credentials are acceptable.
             Admin admin = adminService.authenticate(loginForm.getUsername(), loginForm.getPassword());
 
-            // Security hardening: give the user a brand-new session id now that the login succeeded
-            // ("session fixation" protection). An attacker who planted a known session id before
-            // the login can no longer reuse it, because the old id is thrown away here.
+            // New session id once the login succeeds, so an id captured before the
+            // login cannot be reused.
             request.changeSessionId();
 
-            // Remember who is logged in for the rest of the session.
+            // Remember who is logged in for the rest of the visit.
             session.setAttribute(SessionKeys.LOGGED_IN_ADMIN, admin);
 
-            // Redirect (not forward) to the welcome page; this is the PRG pattern.
+            // Redirect instead of showing the page, so F5 does not resend the password.
             return "redirect:/welcome";
 
-        } catch (InvalidCredentialsException exception) {
-            // The service rejected the attempt: show its message and let the user try again.
-            model.addAttribute(ERROR_ATTRIBUTE, exception.getMessage());
+        } catch (InvalidCredentialsException e) {
+            // Show the message from the service in the red box.
+            model.addAttribute(ERROR_MESSAGE, e.getMessage());
 
-            // Keep the typed username so the user does not have to retype it, but never echo the
-            // password back into the page.
-            LoginForm redisplayedForm = new LoginForm(loginForm.getUsername(), "");
-            model.addAttribute(LOGIN_FORM_ATTRIBUTE, redisplayedForm);
+            // Keep the username so it does not have to be typed again, but never
+            // send the password back to the browser.
+            LoginForm again = new LoginForm();
+            again.setUsername(loginForm.getUsername());
+            again.setPassword("");
+            model.addAttribute(LOGIN_FORM, again);
 
-            // Re-render templates/login.html with the error message visible.
+            // Same page, now with the error visible.
             return LOGIN_VIEW;
         }
     }

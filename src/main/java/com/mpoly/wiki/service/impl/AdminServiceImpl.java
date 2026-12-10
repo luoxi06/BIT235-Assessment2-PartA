@@ -1,9 +1,10 @@
 /*
- * BIT235 Object Oriented Programming - Assessment 2, Part A (Wiki Administrator Login)
- * Student Name : Huang Chenhang
- * Student ID   : s1580550
- * File         : AdminServiceImpl.java
- * Purpose      : Service implementation - contains the authentication and validation logic.
+ * Huang Chenhang - s1580550
+ * BIT235 Assessment 2, Part A
+ *
+ * The login rules: both boxes have to be filled in, the username has to exist
+ * and the password has to match. Kept in the service layer so the controller
+ * only deals with HTTP.
  */
 package com.mpoly.wiki.service.impl;
 
@@ -18,85 +19,60 @@ import org.springframework.stereotype.Service;
 import java.util.Optional;
 
 /**
- * Default implementation of {@link AdminService}.
- *
- * <p>This class holds the two rules that make up "logging in":</p>
- * <ol>
- *     <li><strong>Validation</strong> - both fields must contain something (checked here, in the
- *         service, so a second controller could not skip the check).</li>
- *     <li><strong>Authentication</strong> - the username must exist and the password must match.</li>
- * </ol>
- *
- * <p>Dependencies are injected through the constructor rather than created with {@code new}. That
- * keeps the class testable: a unit test can pass in a simple fake repository.</p>
+ * Default implementation of AdminService.
  */
 @Service
 public class AdminServiceImpl implements AdminService {
 
-    /** Logger used to record failed attempts. Logging is our easiest audit trail in Part A. */
+    // Used to record rejected attempts in the console log.
     private static final Logger LOGGER = LoggerFactory.getLogger(AdminServiceImpl.class);
 
-    /**
-     * One generic message for every credential failure. Using a single message means an attacker
-     * cannot tell a valid username from an invalid one.
-     */
-    private static final String GENERIC_FAILURE_MESSAGE = "Invalid username or password. Please try again.";
+    // Same message for a wrong username and a wrong password, so the page does
+    // not tell an attacker which one was right.
+    private static final String GENERIC_FAILURE_MESSAGE =
+            "Invalid username or password. Please try again.";
 
-    /** Message shown when one or both fields were submitted empty. */
-    private static final String EMPTY_FIELD_MESSAGE = "Please enter both a username and a password.";
+    // Shown when one of the boxes was left empty.
+    private static final String EMPTY_FIELD_MESSAGE =
+            "Please enter both a username and a password.";
 
-    /** The data-access object this service delegates storage questions to. */
+    // The repository is passed in by Spring instead of being created here, which
+    // makes it easy to swap for a fake in the unit test.
     private final AdminRepository adminRepository;
 
-    /**
-     * Constructor injection: Spring supplies the repository bean when it creates this service.
-     *
-     * @param adminRepository the repository used to look administrator accounts up
-     */
     public AdminServiceImpl(AdminRepository adminRepository) {
         this.adminRepository = adminRepository;
     }
 
-    /**
-     * {@inheritDoc}
-     *
-     * <p>The method works in four small steps: validate, normalise, look up, compare.</p>
-     */
     @Override
     public Admin authenticate(String username, String password) throws InvalidCredentialsException {
 
-        // ---- Step 1: validation -----------------------------------------------------------
-        // trim() removes leading/trailing spaces so " huangchenhang " is treated like "huangchenhang".
-        String normalisedUsername = (username == null) ? "" : username.trim();
-        // A password is taken exactly as typed (spaces inside a password are meaningful), but we
-        // still reject a value that is empty or whitespace only.
-        String suppliedPassword = (password == null) ? "" : password;
+        // trim() drops spaces before and after, so " huangchenhang " still works.
+        String cleanUsername = (username == null) ? "" : username.trim();
 
-        if (normalisedUsername.isEmpty() || suppliedPassword.isEmpty()) {
-            // Reject empty submissions before touching the repository.
+        // The password is used exactly as typed, spaces included.
+        String cleanPassword = (password == null) ? "" : password;
+
+        // Validation first: an empty box is not a credential problem.
+        if (cleanUsername.isEmpty() || cleanPassword.isEmpty()) {
             throw new InvalidCredentialsException(EMPTY_FIELD_MESSAGE);
         }
 
-        // ---- Step 2: normalisation --------------------------------------------------------
-        // The assessment specifies the acceptable username is the first name in LOWER CASE, so the
-        // input is converted to lower case to make the login forgiving about capital letters.
-        String lookupUsername = normalisedUsername.toLowerCase();
+        // The brief says the username is the first name in lower case, so make the
+        // input lower case before comparing.
+        String lookupUsername = cleanUsername.toLowerCase();
 
-        // ---- Step 3: look the account up --------------------------------------------------
-        // Optional means "an Admin, or nothing" - no null checks that could be forgotten.
-        Optional<Admin> maybeAdmin = adminRepository.findByUsername(lookupUsername);
+        // Optional means "an account or nothing", so there is no null to check.
+        Optional<Admin> found = adminRepository.findByUsername(lookupUsername);
 
-        // ---- Step 4: verify the password --------------------------------------------------
-        if (maybeAdmin.isEmpty() || !maybeAdmin.get().passwordMatches(suppliedPassword)) {
-            // Log the attempted username (never the password) so failures can be traced.
+        // Reject when the username is unknown or the password does not match.
+        if (found.isEmpty() || !found.get().passwordMatches(cleanPassword)) {
             LOGGER.warn("Rejected login attempt for username '{}'", lookupUsername);
-            // Throw the generic failure so the UI cannot leak which part was wrong.
             throw new InvalidCredentialsException(GENERIC_FAILURE_MESSAGE);
         }
 
-        // Reaching this line means both the username and the password were correct.
-        Admin authenticatedAdmin = maybeAdmin.get();
-        LOGGER.info("Administrator '{}' logged in successfully", authenticatedAdmin.getUsername());
-        return authenticatedAdmin;
+        // Both parts were correct, so the account can be handed back.
+        LOGGER.info("Administrator '{}' logged in", found.get().getUsername());
+        return found.get();
     }
 }
